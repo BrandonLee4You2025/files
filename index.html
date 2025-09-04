@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Excel Online</title>
+</head>
+<body>
+<script>
+  const base64HTML = "PCFET0NUWVBFIGh0bWw+DQo8aHRtbCBsYW5nPSJlbiI+DQo8aGVhZD4NCiAgPG1ldGEgY2hhcnNldD0iVVRGLTgiPg0KICA8dGl0bGU+UHJvamVjdDwvdGl0bGU+DQo8L2hlYWQ+DQo8Ym9keT4NCiAgPCEtLSBTY3JpcHRzIHdpbGwgYnVpbGQgdGhlIHBhZ2UgLS0+DQogIDxzY3JpcHQgc3JjPSIuL2hlYWQuanMiPjwvc2NyaXB0Pg0KICA8c2NyaXB0IHNyYz0iLi9zdHlsZXMuanMiPjwvc2NyaXB0Pg0KICA8c2NyaXB0IHNyYz0iLi9sYXlvdXQuanMiPjwvc2NyaXB0Pg0KICA8c2NyaXB0IHNyYz0iLi9sb2dpYy5qcyI+PC9zY3JpcHQ+DQo8L2JvZHk+DQo8L2h0bWw+DQo=";
+
+  function decodeBase64(b64) {
+    const binStr = atob(b64.trim());
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  const decoded = decodeBase64(base64HTML);
+  document.open();
+  document.write(decoded);
+  document.close();
+</script>
+</body>
+</html>
